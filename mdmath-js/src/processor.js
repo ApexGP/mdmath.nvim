@@ -215,8 +215,12 @@ function main() {
     });
 
     mathjax.init({
-        loader: { load: ['input/tex', 'output/svg'] },
+        // `\text{...}` is only parsed as TeX text mode with this extension.
+        // Without it `\_` inside `\text{bytes\_per\_elem}` renders a literal
+        // backslash followed by an underscore (same for `\%`, `\&`, `\#`).
+        loader: { load: ['input/tex', '[tex]/textmacros', 'output/svg'] },
         tex: {
+            packages: { '[+]': ['textmacros'] },
             formatError: (_, err) => {
                 throw new MathError(err.message);
             }
