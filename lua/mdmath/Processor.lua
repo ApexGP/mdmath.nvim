@@ -48,7 +48,7 @@ local Processor = util.class 'Processor'
 ---@param condition any falsy values abort
 ---@param ... any message parts, concatenated
 function Processor:_assert(condition, ...)
-    local message = table.concat(vim.iter({ ... }):flatten():totable())
+    local message = util.concat(...)
     if not condition then
         self:close()
         error(message)

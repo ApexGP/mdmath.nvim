@@ -81,9 +81,26 @@ function M.linedisplaywidth(line)
     return vim.fn.col({line, '$'})
 end
 
----@param ... string|number
+--- Flattens one level of tables and concatenates the parts.
+---@param ... string|number|(string|number)[]
+---@return string
+function M.concat(...)
+    local parts = {}
+    for _, part in ipairs({ ... }) do
+        if type(part) == 'table' then
+            for _, item in ipairs(part) do
+                parts[#parts + 1] = item
+            end
+        else
+            parts[#parts + 1] = part
+        end
+    end
+    return table.concat(parts)
+end
+
+---@param ... string|number|(string|number)[]
 function M.err_message(...)
-    local message = table.concat(vim.iter({ ... }):flatten():totable())
+    local message = M.concat(...)
     if vim.in_fast_event() then
         vim.schedule(function()
             vim.notify('mdmath.nvim: ' .. message, vim.log.levels.ERROR)

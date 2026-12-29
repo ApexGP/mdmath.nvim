@@ -11,6 +11,13 @@ local ok, err = pcall(function()
 end)
 t.ok(ok, 'checkhealth mdmath runs (' .. tostring(err) .. ')')
 
+-- Neovim 0.13 runs health checks through an async task and fills the report
+-- buffer after `:checkhealth` returns; 0.12 filled it synchronously.
+vim.wait(5000, function()
+    return table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), '\n')
+        :find('mdmath%.nvim: terminal', 1) ~= nil
+end, 20)
+
 local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
 local text = table.concat(lines, '\n')
 

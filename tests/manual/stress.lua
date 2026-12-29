@@ -34,7 +34,7 @@ local errors = {}
 local util = require'mdmath.util'
 local real_err_message = util.err_message
 util.err_message = function(...)
-    errors[#errors + 1] = table.concat(vim.iter({...}):flatten():totable())
+    errors[#errors + 1] = util.concat(...)
     return real_err_message(...)
 end
 
